@@ -8,7 +8,7 @@
 #property version   "1.00"
 #property strict
 
-#include <Trade\Trade.mqh>
+#include <Trade/Trade.mqh>
 
 // Enum for timeframe selection
 enum ENUM_CUSTOM_TIMEFRAME
@@ -42,8 +42,8 @@ int OnInit()
     trade.SetExpertMagicNumber(InpMagicNumber);
     
     // Store the last bar's time and close price
-    lastBarTime = iTime(_Symbol, InpTimeframe, 0);
-    lastClose = iClose(_Symbol, InpTimeframe, 1);
+    lastBarTime = iTime(_Symbol, ENUM_TIMEFRAMES(InpTimeframe), 0);
+    lastClose = iClose(_Symbol,  ENUM_TIMEFRAMES(InpTimeframe), 1);
     
     // Validate input parameters
     if(InpStartHour < 0 || InpStartHour > 23 || InpEndHour < 0 || InpEndHour > 23)
@@ -79,13 +79,13 @@ void OnTick()
     }
     
     // Check if a new bar has formed
-    if(lastBarTime < iTime(_Symbol, InpTimeframe, 0))
+    if(lastBarTime < iTime(_Symbol, ENUM_TIMEFRAMES(InpTimeframe), 0))
     {
         // Update lastBarTime
-        lastBarTime = iTime(_Symbol, InpTimeframe, 0);
+        lastBarTime = iTime(_Symbol, ENUM_TIMEFRAMES(InpTimeframe), 0);
         
         // Get the current close price
-        double currentClose = iClose(_Symbol, InpTimeframe, 1);
+        double currentClose = iClose(_Symbol, ENUM_TIMEFRAMES(InpTimeframe), 1);
         
         // Check for long entry
         if(currentClose > lastClose)
